@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Class</title>
+</head>
+<body>
+    <h1>나의 강의 일정</h1>
+
+    <table border="1">
+        <!-- caption: 표 자체의 제목. h1과 별개로 표와 한 몸으로 묶여 설명됨 -->
+        <caption>2026년 7월 주간 강의 시간표</caption>
+
+        <!-- colgroup/col: 열 단위 그룹 지정. 첫 col은 '시간' 열 하나, span="5"는 월~금 5개 요일 열을 하나로 묶음 -->
+        <colgroup>
+            <col>
+            <col span="5">
+        </colgroup>
+        
+        <!-- thead: 표의 머리글(제목행) 영역. 요일이 가로축 기준 헤더임 -->
+        <thead>
+            <tr>
+                <!-- scope="col": 이 th가 세로줄(열) 전체를 대표하는 헤더라는 의미 -->
+                <th scope="col">시간</th>
+                <th scope="col">월</th>
+                <th scope="col">화</th>
+                <th scope="col">수</th>
+                <th scope="col">목</th>
+                <th scope="col">금</th>
+            </tr>
+        </thead>
+
+        <!-- tbody: 실제 시간표 데이터가 들어가는 본문 영역 -->
+        <tbody>
+            <tr>
+                <!-- rowspan="2": 09:00~11:00까지 2시간 이어지는 강의라 세로로 2칸 병합 -->
+                <th scope="row">09:00</th>
+                <td rowspan="2">Web 개요</td>
+                <td rowspan="2">CSS 심화</td>
+                <td rowspan="2">JavaScript 기초</td>
+                <td rowspan="2">JavaScript 심화</td>
+                <td rowspan="2">종합 실습</td>
+            </tr>
+            <tr>
+                <th scope="row">10:00</th>
+                <!-- 위에서 rowspan="2" 처리했으므로 이 줄엔 각 요일 칸을 비워둠 -->
+            </tr>
+            <tr>
+                <th scope="row">11:00</th>
+                <td>HTML 기초</td>
+                <td>CSS 심화</td>
+                <td>JavaScript 기초</td>
+                <td>JavaScript 심화</td>
+                <td>종합 실습</td>
+            </tr>
+            <!-- 1시간짜리 단일 강의는 rowspan 없이 그냥 td 하나씩 -->
+            <tr>
+                <th scope="row">12:00</th>
+                <!-- colspan="5": 점심시간은 요일 구분 없이 5개 열을 가로로 병합 -->
+                <td colspan="5">점심시간</td>
+            </tr>
+            <tr>
+                <th scope="row">13:00</th>
+                <td rowspan="3">HTML 기초</td>
+                <td rowspan="3">HTML 심화</td>
+                <td rowspan="3">JavaScript 심화</td>
+                <td rowspan="3">종합 실습</td>
+                <td rowspan="3">발표 / 회고</td>
+            </tr>
+            <tr>
+                <th scope="row">14:00</th>
+            </tr>
+            <tr>
+                <th scope="row">15:00</th>
+            </tr>
+            <tr>
+                <th scope="row">16:00</th>
+                <td rowspan="2">HTML Form</td>
+                <td rowspan="2">HTML 심화</td>
+                <td rowspan="2">JavaScript 기초</td>
+                <td rowspan="2">JavaScript 심화</td>
+                <td rowspan="2">종합 실습</td>
+            </tr>
+            <tr>
+                <th scope="row">17:00</th>
+            </tr>
+        </tbody>
+        <!-- tfoot: 표 하단의 요약/각주 정보 -->
+        <tfoot>
+            <tr>
+                <td colspan="6">※ 점심시간은 12:00~13:00 고정입니다.</td>
+            </tr>
+        </tfoot>
+    </table>
+</body>
+</html>
